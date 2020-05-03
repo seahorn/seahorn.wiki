@@ -1,4 +1,4 @@
 # Spring 2020
 ## Journals
-### Colin
-### Anton
+### (Colin)
+### (Anton)
