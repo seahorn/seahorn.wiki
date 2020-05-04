@@ -3,6 +3,8 @@
 Random useful information for developers of SeaHorn
 
 * We prefer `.cc` for source, and `.hh` for header files
+* *All* class fields start with `m_`, as in `m_foo`, `m_bar`, etc.
+* Use camel case (no underscores)
 * Learn how to use `cmake`
 * C++14 can be used with llvm10
 * [LLVM Coding Standards](https://llvm.org/docs/CodingStandards.html)
