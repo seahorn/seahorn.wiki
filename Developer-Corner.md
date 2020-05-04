@@ -2,7 +2,10 @@
 
 Random useful information for developers of SeaHorn
 
-* We prefer `.cc` for source, and `.hh` for header files
+* Submit PR for complex tasks and validate them on CI before merging
+* Use `git rebase` instead of `git merge`
+* Use `git reabase -i` to clean your history before merging to main branch
+* We prefer `.cc` for source, and `.hh` for header files (maybe should be re-evaluated)
 * **All** class fields start with `m_`, as in `m_foo`, `m_bar`, etc.
 * Use anonymous namespaces to hide local implementation
 * Minimize what is exposed in the header file
