@@ -2,6 +2,7 @@
 
 Random useful information for developers of SeaHorn
 
+* We prefer `.cc` for source, and `.hh` for header files
 * Learn how to use `cmake`
 * C++14 can be used with llvm10
 * llvm has binary packages for ubuntu
