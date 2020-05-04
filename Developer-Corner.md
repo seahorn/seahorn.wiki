@@ -8,3 +8,12 @@ Random useful information for developers of SeaHorn
 * format all code with `clang-format`. This can be automated with most IDEs
 * Use CLion, Emacs (spacemacs), or VSCode to edit code
 * Use [ag](https://github.com/ggreer/the_silver_searcher) -- Silver Searcher
+* [C++ Reference](https://en.cppreference.com/w/)
+* Book on C++: [C++ Primer](https://www.amazon.ca/Primer-5th-Stanley-B-Lippman/dp/0321714113)
+* [pImpl Idiom](https://en.cppreference.com/w/cpp/language/pimpl)
+* use `#pragma once`
+* [SMACK](https://github.com/smackers/smack) -- the other LLVM-based verifier
+* [CBMC](https://www.cprover.org/cbmc/) -- the other Bounded Model Checker for C
+* [SVF](https://github.com/SVF-tools/SVF) -- the other points-to analysis for LLVM
+* [Phasar](https://github.com/secure-software-engineering/phasar) -- the other static analysis for LLVM
+* [SV-COMP](https://sv-comp.sosy-lab.org/2020/) -- Software Verification Competition
