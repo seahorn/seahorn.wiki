@@ -2,6 +2,7 @@
 
 Random useful information for developers of SeaHorn
 
+* Learn how to use `cmake`
 * C++14 can be used with llvm10
 * llvm has binary packages for ubuntu
 * [LLVM Programmer's Manual](https://llvm.org/docs/ProgrammersManual.html) has good practices and LLVM specific data structures
@@ -17,3 +18,5 @@ Random useful information for developers of SeaHorn
 * [SVF](https://github.com/SVF-tools/SVF) -- the other points-to analysis for LLVM
 * [Phasar](https://github.com/secure-software-engineering/phasar) -- the other static analysis for LLVM
 * [SV-COMP](https://sv-comp.sosy-lab.org/2020/) -- Software Verification Competition
+* [C++ FAQ](https://isocpp.org/faq)
+* [How can I avoid linker errors with my template classes?](https://isocpp.org/wiki/faq/templates#separate-template-class-defn-from-decl)
