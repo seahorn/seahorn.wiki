@@ -3,7 +3,9 @@
 Random useful information for developers of SeaHorn
 
 * We prefer `.cc` for source, and `.hh` for header files
-* *All* class fields start with `m_`, as in `m_foo`, `m_bar`, etc.
+* **All** class fields start with `m_`, as in `m_foo`, `m_bar`, etc.
+* Use anonymous namespaces to hide local implementation
+* Minimize what is exposed in the header file
 * Use camel case (no underscores)
 * Learn how to use `cmake`
 * C++14 can be used with llvm10
