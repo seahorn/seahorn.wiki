@@ -1,5 +1,5 @@
 # Colin Journal
 ## Week 1
-* building seahorn
+* Mon: building seahorn
 ## Week 2
 ...
