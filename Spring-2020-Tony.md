@@ -1,5 +1,15 @@
 # Tony Journal
 
 ## Week 1
+>MON
+Attempting to analyze Cisco Any Connect VPN Web Client. There are a list of known vulnerabilities: https://cve.mitre.org/cgi-bin/cvekey.cgi?keyword=anyconnect . I am trying to figure out if I am able to identify 
+I am going to try and work with the Windows version of the tool.
+I tried going through several debugging tools to try and understand the control flow of the program. The tools I tried were as follows:
+Cutter (with r2 and ghidra)
+Ida 
+WinDbg
+x64Dbg
+x64Dbg was the easiest to use.
+I am now going to try and replicate this bug: https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-1714
 ## Week 2
 ## ...
