@@ -11,5 +11,7 @@ WinDbg
 x64Dbg
 x64Dbg was the easiest to use.
 I am now going to try and replicate this bug: https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-1714
+*TUES:*
+
 ## Week 2
 ## ...
