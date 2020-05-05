@@ -11,7 +11,7 @@ x64Dbg
 x64Dbg was the easiest to use.
 I am now going to try and replicate this bug: https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-1714
 
-**Tuesday**:
+**Tuesday**: Went through Ghidra tutorial and I am now attempting to process the client through Ghidra. I was able to determine where the connect() and disconnect() functionality was implemented. I also set a virtual machine running windows 10 and found an older version of cisco any connect with some known vulnerabilities.
 
 
 ## Week 2
