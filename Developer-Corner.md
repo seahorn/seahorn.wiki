@@ -13,7 +13,7 @@ Random useful information for developers of SeaHorn
 * Learn how to use `cmake`
 * C++14 can be used with llvm10
 * [LLVM Coding Standards](https://llvm.org/docs/CodingStandards.html)
-* [Google C++ Style Guide)[https://google.github.io/styleguide/cppguide.html]
+* [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)
 * [Google C++ Style Guide is No Good](https://eyakubovich.github.io/2018-11-27-google-cpp-style-guide-is-no-good/)
 * [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
 * llvm has binary packages for ubuntu
