@@ -18,13 +18,16 @@ Random useful information for developers of SeaHorn
 * [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
 * llvm has binary packages for ubuntu
 * [LLVM Programmer's Manual](https://llvm.org/docs/ProgrammersManual.html) has good practices and LLVM specific data structures
-* format all code with `clang-format`. This can be automated with most IDEs
+* Format all code with `clang-format`. This can be automated with most IDEs
 * Use CLion, Emacs (spacemacs), or VSCode to edit code
 * Use [ag](https://github.com/ggreer/the_silver_searcher) -- Silver Searcher
+* Consider using the [zsh](https://en.wikipedia.org/wiki/Z_shell) shell and its [auto-completions and auto-suggestions](https://github.com/ohmyzsh/ohmyzsh) for a superior shell experience.
+* You can save your frequent SSH hosts under short [aliases](https://makandracards.com/makandra/1242-defining-host-aliases-in-your-ssh-config).
+* Use [SSH jump hosts](https://wiki.gentoo.org/wiki/SSH_jump_host) to avoid having to run SSH in SSH, e.g., `ssh private-server` to connect `laptop -> public-server -> private-server`. This gets automatically picked up in VSCode
 * [C++ Reference](https://en.cppreference.com/w/)
 * Book on C++: [C++ Primer](https://www.amazon.ca/Primer-5th-Stanley-B-Lippman/dp/0321714113)
 * [pImpl Idiom](https://en.cppreference.com/w/cpp/language/pimpl)
-* use `#pragma once`
+* Use `#pragma once`
 * [SMACK](https://github.com/smackers/smack) -- the other LLVM-based verifier
 * [CBMC](https://www.cprover.org/cbmc/) -- the other Bounded Model Checker for C
 * [SVF](https://github.com/SVF-tools/SVF) -- the other points-to analysis for LLVM
