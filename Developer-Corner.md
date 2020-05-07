@@ -22,8 +22,9 @@ Random useful information for developers of SeaHorn
 * Use CLion, Emacs (spacemacs), or VSCode to edit code
 * Use [ag](https://github.com/ggreer/the_silver_searcher) -- Silver Searcher
 * Consider using the [zsh](https://en.wikipedia.org/wiki/Z_shell) shell and its [auto-completions and auto-suggestions](https://github.com/ohmyzsh/ohmyzsh) for a superior shell experience.
-* You can save your frequent SSH hosts under short [aliases](https://makandracards.com/makandra/1242-defining-host-aliases-in-your-ssh-config).
+* Save your frequent SSH hosts under short [aliases](https://makandracards.com/makandra/1242-defining-host-aliases-in-your-ssh-config)
 * Use [SSH jump hosts](https://wiki.gentoo.org/wiki/SSH_jump_host) to avoid having to run SSH in SSH, e.g., `ssh private-server` to connect `laptop -> public-server -> private-server`. This gets automatically picked up in VSCode
+* [byobu](https://www.byobu.org/) -- terminal window manager with good defaults on top of tmux. See [byobu community help](https://help.ubuntu.com/community/Byobu), or press `Shift + F1` to get all keybindings
 * [C++ Reference](https://en.cppreference.com/w/)
 * Book on C++: [C++ Primer](https://www.amazon.ca/Primer-5th-Stanley-B-Lippman/dp/0321714113)
 * [pImpl Idiom](https://en.cppreference.com/w/cpp/language/pimpl)
