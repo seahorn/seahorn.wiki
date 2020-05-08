@@ -4,7 +4,7 @@
 - **Monday:** attempting to build seahorn, had some technical issues missing libstdc++, was unable to build it today.
 - **Tuesday:** Finished building seahorn, was able to build muslc with gllvm from https://github.com/SRI-CSL/musllvm and was able to analyze the bitcode with seadsa. Currently reading more about llvm bitcode, sea-dsa, and LibC.
 - **Wednesday:** Continued researching PTA/sea-dsa background as well as briefly reading the past attempt at this project. I then began to identify commonly used libc functions in the specified projects. Suggested solution #2 (clangd) seems to only be able to be used in plugins to editors, which seems like it would be tedious. Suggested solution #1 is fast enough and works, but it only returns the files in which a given function is referenced, not the number of times it is referenced. I wrote a short script that runs GNU GLOBAL then greps the returned files to count the number of references. The execution speed of this solution seems more than reasonable so far. I extracted the defined functions of muslc from the muslc bitcode, and compiled a file with all of the functions. An issue I am having is getting GNU GLOBAL to recognize references to libc functions, but I haven't looked very deeply into this and there should be a way to do it.
-- **Thursday:**
+- **Thursday:** Was able to compile a list of references to libc functions in some projects using GNU GLOBAL. Script is here: https://github.com/agurfinkel/libc-stubs/tree/master/scripts. Then I continued educating myself on PTA and sea-dsa.
 - **Friday:**
 ## Week 2
 - **Monday:**
