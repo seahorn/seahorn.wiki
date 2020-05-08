@@ -17,5 +17,12 @@ I am now going to try and replicate this bug: https://cve.mitre.org/cgi-bin/cven
 
 Ultimately I decided to just run the x64dbg and just stop execution whenever I was loading in a DLL. I was able to find the DLLs where significant functions were being performed. I am now trying to figure out how to observe the DLL functions executing.
 
+**Thursday**: I am still attempting to determine where the vpn client performs authentication. I was able to figure out how to observe the functions executing in the DLL. I found the instructions that outline the main control flow of the program. I was able to identify some major functions and have labelled them. My current workflow is to run x32dbg, adding labels and comments in interesting areas. I then export this data to a database which I then import into ghidra by running a script. 
+
+I have thus far discovered that the main control flow of the program operates on a system of events. I noticed that one of the comments in the disassembled code mentioned this file "c:\\temp\\build\\thehoff\\negasonic_mr10.122790236724\\negasonic_mr1\\vpn\\common\\ipc\\eventlist.cpp". I think the list of events should be here but I haven't been able to find where this file is. 
+
+I am still trying to find precisely how the client authenticates.
+
+
 ## Week 2
 ## ...
