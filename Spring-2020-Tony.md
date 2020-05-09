@@ -23,6 +23,8 @@ I have thus far discovered that the main control flow of the program operates on
 
 I am still trying to find precisely how the client authenticates.
 
+**Friday**: I believe I understand how the AnyConnect application performs authentication. I educated myself on some reverse engineering techniques by reading about some CTF write ups and by going through some available tutorials
+
 
 ## Week 2
 ## ...
