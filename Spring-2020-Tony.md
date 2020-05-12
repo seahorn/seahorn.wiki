@@ -27,4 +27,5 @@ I am still trying to find precisely how the client authenticates.
 
 
 ## Week 2
+**Monday**: Continued analyzing AnyConnect application. I talked to Tej about what I had so far and he gave me several pointers. I am working on finding the complete call stack of the program until the authentication point
 ## ...
