@@ -7,7 +7,7 @@
 - **Thursday:** Was able to compile a list of references to libc functions in some projects using GNU GLOBAL. Script is here: https://github.com/agurfinkel/libc-stubs/tree/master/scripts. Then I continued educating myself on PTA and sea-dsa.
 - **Friday:** Studied PTA some more, had a meeting talking about next steps, helped colin get his seahorn built, started working on spec task.
 ## Week 2
-- **Monday:**
+- **Monday:**Continued working on spec task, going through the procedure manually one time with strlen to gain a better understanding
 - **Tuesday:**
 - **Wednesday:**
 - **Thursday:**
