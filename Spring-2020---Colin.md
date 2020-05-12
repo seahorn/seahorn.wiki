@@ -6,4 +6,5 @@
 * Thurs: Because it was decided that I would switch to linux from windows, I got an ubuntu machine set up. I'm now working on getting everything built. Unfortunately I've been running in to problems when trying to build seahorn. There seems to be a problem with finding the appropriate packages when I try to build. I also started to look at the type checker project so I have a bit of a background when I get everything built and working.
 * Fri: Anton helped me get everything built and set up. I can now run the unit tests so everything seems good. I started to look at the type checker project in more detail. I looked into the background information to learn for the first part of the project (Refactor Type Checking to Operators).
 ## Week 2
+* I started to look at the first part of the Type Checker project. I spent some time looking through everything to understand the flow and how it all works. I then worked on extending the type checker to booleans and started to look into the caching.
 ...
