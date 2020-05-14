@@ -9,7 +9,7 @@
 ## Week 2
 - **Monday:** Continued working on spec task, going through the procedure manually one time with strlen to gain a better understanding
 - **Tuesday:** Continued looking at manually creating strlen spec function. I have a good understanding now of what I'm doing
-- **Wednesday:** Working on script to automate much of the work done in running clang + seadsa + pdf converter + etc commands so it's much easier to create new stubs quickly. I will push this strlen to github probably tomorrow morning at some point.
+- **Wednesday:** Working on script to automate much of the work done in running clang + seadsa + pdf converter + etc commands so it's much easier to create new stubs quickly. I will push this strlen stub to github probably tomorrow morning at some point.
 - **Thursday:**
 - **Friday:**
 ## Week 3
