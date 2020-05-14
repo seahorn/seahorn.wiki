@@ -8,8 +8,8 @@
 - **Friday:** Studied PTA some more, had a meeting talking about next steps, helped colin get his seahorn built, started working on spec task.
 ## Week 2
 - **Monday:** Continued working on spec task, going through the procedure manually one time with strlen to gain a better understanding
-- **Tuesday:**
-- **Wednesday:**
+- **Tuesday:** Continued looking at manually creating strlen spec function. I have a good understanding now of what I'm doing
+- **Wednesday:** Working on script to automate much of the work done in running clang + seadsa etc etc so it's much easier to create new stubs
 - **Thursday:**
 - **Friday:**
 ## Week 3
