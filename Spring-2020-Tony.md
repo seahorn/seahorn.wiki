@@ -32,4 +32,15 @@ I am still trying to find precisely how the client authenticates.
 **Tuesday**: Still working on exploring the AnyConnect Application. I am mapping the call stack from entry to authentication
 
 **Wednesday**:Spent time analyzing AnyConnect through wireshark. I am still attempting to determine how Anyconnect performs authentication.
+
+**Thursday**: 
+Summary of program understanding so far. The ghidra project can be found by going to [github.com/CiscoBinaryAnalysis](https://github.com/mrKappen/CiscoBinaryAnalysis/tree/master/ghidraAnalysis) and opening up the ciscoVPN.gpr project file in ghidra: 
+1. starts of at vpncli.Entry
+2. goes to main_function (vpncli.Entry line 65)
+3. goes to in_main4() (vpncli.main_function line 35)
+4. goes to in_main4_3() (vpncli.in_main4 line 44)
+5. goes to VPNAPI.DLL (from line 27). Now at ?attach@ClientIfc@@UAE_NW4ClientType@@_N1@Z label in VPNAPI
+6. goes to attach function on line 10
+7. goes to in_attach_ClientIfcBase_6 function on line 187
+8. goes to WaitEvent function on line 37 (WaitEvent is in VPNCOMMON) 
 ## ...
