@@ -43,4 +43,7 @@ Summary of program understanding so far. The ghidra project can be found by goin
 6. goes to attach function on line 10
 7. goes to in_attach_ClientIfcBase_6 function on line 187
 8. goes to WaitEvent function on line 37 (WaitEvent is in VPNCOMMON) 
+
+**Friday**:
+Worked on new task. Attempted to compile CADET_3 but ran into some trouble. Need to focus on understanding given vulnerability in the code 
 ## ...
