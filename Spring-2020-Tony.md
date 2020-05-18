@@ -45,5 +45,5 @@ Summary of program understanding so far. The ghidra project can be found by goin
 8. goes to WaitEvent function on line 37 (WaitEvent is in VPNCOMMON) 
 
 **Friday**:
-Worked on new task. Attempted to compile CADET_3 but ran into some trouble. Need to focus on understanding given vulnerability in the code 
+Worked on new task. Attempted to compile CADET_3 but ran into some trouble. Worked on matching given vulnerability in CROMU_34 with code
 ## ...
