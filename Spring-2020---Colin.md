@@ -10,4 +10,5 @@
 * Tues: I continued to work on extending the Type Checker to booleans. Isabelle and Siddharth helped me create expressions with type errors to test the type checker. I created some basic tests and realized that I had a few problems. One of the problems was that the type checker was visiting expressions of type fdecl and I couldn't figure out where that was coming from but I had some help from prof Arie. I also have another ongoing problem where it segfaults when I find a type mismatch. Its probably caused by how I'm trying to return after finding the mismatch.
 * Wed: I continued to work on extending the type checker to booleans. It turns out that it was visiting children that I wasn't accounting for which was messing stuff up, so now it doesn't visit children on constants and variables. I created a pull request for this so I can get some feedback.
 * Thurs: Continued working on the type checker. I worked on fixing the pr comments
+* Fri: Worked on fixing the comments in the type checker and started to look into expanding it to a few more types
 ...
