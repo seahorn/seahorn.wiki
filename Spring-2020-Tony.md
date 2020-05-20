@@ -46,4 +46,6 @@ Summary of program understanding so far. The ghidra project can be found by goin
 
 **Friday**:
 Worked on new task. Attempted to compile CADET_3 but ran into some trouble. Worked on matching given vulnerability in CROMU_34 with code
-## ...
+## Week 3
+
+**Tuesday**: Identified the vulnerabilities in CROMU34. Continued attempting to compile CROMU34 and CADET3
