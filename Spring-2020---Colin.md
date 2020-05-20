@@ -13,4 +13,5 @@
 * Fri: Worked on fixing the comments in the type checker and started to look into expanding it to a few more types
 ## Week 3
 * Tues: Worked on expanding the type checker to num types and fixing pr comments
+* Wed: Started to look into refactoring the type checking into operators. I spent some time figuring out how everything works with the operators and tried to get started refactoring. I keep on getting compile errors when trying to change stuff so I'm currently working on that.
 ...
