@@ -11,4 +11,6 @@
 * Wed: I continued to work on extending the type checker to booleans. It turns out that it was visiting children that I wasn't accounting for which was messing stuff up, so now it doesn't visit children on constants and variables. I created a pull request for this so I can get some feedback.
 * Thurs: Continued working on the type checker. I worked on fixing the pr comments
 * Fri: Worked on fixing the comments in the type checker and started to look into expanding it to a few more types
+## Week 3
+* Tues: Worked on expanding the type checker to num types and fixing pr comments
 ...
