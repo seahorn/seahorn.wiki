@@ -13,8 +13,8 @@
 - **Thursday:** Working on using the python library we have to help out with automating a lot of the stub creation process.
 - **Friday:** Continuing with making a script, additionally in the meantime have created specs for strlen and memcpy, and almost done memset. 
 ## Week 3
-- **Monday:**
-- **Tuesday:**
-- **Wednesday:**
+- **Monday:** Victoria Day
+- **Tuesday:** Added some node attribute setters to code / spec language
+- **Wednesday:** addressing pr comments and refactoring
 - **Thursday:**
 - **Friday:**
