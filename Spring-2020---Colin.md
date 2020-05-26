@@ -16,4 +16,8 @@
 * Wed: Started to look into refactoring the type checking into operators. I spent some time figuring out how everything works with the operators and tried to get started refactoring. I keep on getting compile errors when trying to change stuff so I'm currently working on that.
 * Thurs: Continued working on refactoring. I ran into a few problems such as circular dependencies when trying to include the typechecker but I believe most of them are sorted out so the basic refactored version should be ready soon
 * Fri: Continued on refactoring and fixing the problems. I ended up refactoring the bool, num, and compare operators. I'll move them to the pr to get some feedback when I finish testing it to make sure that it actually works.
+
+## Week 4
+* Mon: Tested out and fixed what I worked on on friday and started to refactor and use templates to make the code more reusable
+* Tues: fixed some templating problems that I was having yesterday and started to look at bitvector operators.
 ...
