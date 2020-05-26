@@ -56,6 +56,6 @@ Worked on new task. Attempted to compile CADET_3 but ran into some trouble. Work
 
 **Friday**: Successfully generated llvm bytecode
 
-##Week 4
+## Week 4
 
 **Monday**: Analyzed the binaries on ghidra to identify vulnerabilities from decompiled code
