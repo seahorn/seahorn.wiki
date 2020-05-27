@@ -59,3 +59,7 @@ Worked on new task. Attempted to compile CADET_3 but ran into some trouble. Work
 ## Week 4
 
 **Monday**: Analyzed the binaries on ghidra to identify vulnerabilities from decompiled code
+
+**Tuesday**:Modified the trail of bits project build pipeline so that now the callgraph of every target is also produced.
+
+**Wednesday**: built and installed ghidrall and ran all tests successfully
