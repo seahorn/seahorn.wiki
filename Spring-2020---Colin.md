@@ -21,4 +21,5 @@
 * Mon: Tested out and fixed what I worked on on friday and started to refactor and use templates to make the code more reusable
 * Tues: fixed some templating problems that I was having yesterday and started to look at bitvector operators.
 * Wed: Added in most bitvector operators
+* Thurs: Added tests for the operators I added in yesterday, fixed some relating to that, added in more of the bv operators that were missing
 ...
