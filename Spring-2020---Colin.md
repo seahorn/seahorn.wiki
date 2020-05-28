@@ -20,4 +20,5 @@
 ## Week 4
 * Mon: Tested out and fixed what I worked on on friday and started to refactor and use templates to make the code more reusable
 * Tues: fixed some templating problems that I was having yesterday and started to look at bitvector operators.
+* Wed: Added in most bitvector operators
 ...
