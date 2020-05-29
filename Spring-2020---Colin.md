@@ -22,4 +22,5 @@
 * Tues: fixed some templating problems that I was having yesterday and started to look at bitvector operators.
 * Wed: Added in most bitvector operators
 * Thurs: Added tests for the operators I added in yesterday, fixed some relating to that, added in more of the bv operators that were missing
+* Fri: Added in the remaining bitvector operators and variant operator, and added tests relating to those. For the bv operators that aren't being used such as rotate left, I made it check for the exact same structure that z3 uses
 ...
