@@ -63,3 +63,5 @@ Worked on new task. Attempted to compile CADET_3 but ran into some trouble. Work
 **Tuesday**:Modified the trail of bits project build pipeline so that now the callgraph of every target is also produced.
 
 **Wednesday**: built and installed ghidrall and ran all tests successfully
+
+**Thursday**: added in the pdgl command to extract ghidra's xml representation of a function and reverted the pdg command to provide the standard c-like code from ghidra. Submitted pr
