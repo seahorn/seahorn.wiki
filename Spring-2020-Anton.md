@@ -17,4 +17,12 @@
 - **Tuesday:** Added some node attribute setters to code / spec language
 - **Wednesday:** addressing pr comments and refactoring
 - **Thursday:**
+
+## Week 4
+- **Monday:** Computer issues, couldn't get much done
+- **Tuesday:** Manually going through libc functions and trying to create specs
+- **Wednesday:** Manually going through libc functions and trying to create specs
+- **Thursday:** Trying to automatically generate the specs. Had to get a data structure of the function declarations in order to make it completely automatic. This is the way to go for now since we can expand the spec pretty easily later and just regenerate the functions
+- **Friday:** continuing to try to generate the spec code automatically. Good progress.
+- **Saturday:**
 - **Friday:**
