@@ -64,4 +64,6 @@ Worked on new task. Attempted to compile CADET_3 but ran into some trouble. Work
 
 **Wednesday**: built and installed ghidrall and ran all tests successfully
 
-**Thursday**: added in the pdgl command to extract ghidra's xml representation of a function and reverted the pdg command to provide the standard c-like code from ghidra. Submitted pr
+**Thursday**: added in the pdgl command to extract ghidra's xml representation of a function and reverted the pdg command to provide the standard c-like code from ghidra. Submitted pr.
+
+**Friday**: Did a bit of work on fixing that stack overflow issue. Started work on fixing tests
