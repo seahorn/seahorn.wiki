@@ -23,4 +23,8 @@
 * Wed: Added in most bitvector operators
 * Thurs: Added tests for the operators I added in yesterday, fixed some relating to that, added in more of the bv operators that were missing
 * Fri: Added in the remaining bitvector operators and variant operator, and added tests relating to those. For the bv operators that aren't being used such as rotate left, I made it check for the exact same structure that z3 uses
+
+## Week 5
+* Mon + Tues: Continued on the typechecker
+* Wed: Continued with the typechecker. I'm getting close to being ready to submit the pr but I still have a little bit that I want to do before that
 ...
