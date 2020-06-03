@@ -28,5 +28,5 @@
 - **Saturday:** Continuing to try to generate the spec code automatically. Almost there
 
 ## Week 5
-- **Monday:** Managed to generate specs using this small program, and the specs provided by
+- **Monday:** Managed to generate specs using this small program: https://github.com/agurfinkel/libc-stubs/blob/master/scripts/mksea_spec.cpp
 - **Tuesday:** Had a bit of trouble compiling the specs, tried some different things, almost all specs are compiling by eod. Looked around seadsa to see how I would go about identifying and replacing calls to libstdc functions with the specs I had generated.
