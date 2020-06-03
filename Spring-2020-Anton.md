@@ -25,4 +25,8 @@
 - **Wednesday:** Manually going through libc functions and trying to create specs
 - **Thursday:** Trying to automatically generate the specs. Had to get a data structure of the function declarations in order to make it completely automatic. This is the way to go for now since we can expand the spec pretty easily later and just regenerate the functions
 - **Friday:** continuing to try to generate the spec code automatically. Good progress.
-- **Saturday:**
+- **Saturday:** Continuing to try to generate the spec code automatically. Almost there
+
+## Week 5
+- **Monday:** Managed to generate specs using this small program, and the specs provided by
+- **Tuesday:** Had a bit of trouble compiling the specs, tried some different things, almost all specs are compiling by eod. Looked around seadsa to see how I would go about identifying and replacing calls to libstdc functions with the specs I had generated.
