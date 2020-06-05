@@ -27,4 +27,6 @@
 ## Week 5
 * Mon + Tues: Continued on the typechecker
 * Wed: Continued with the typechecker. I'm getting close to being ready to submit the pr but I still have a little bit that I want to do before that
+* Thurs: Refactored to (hopefully) make everything more organized.
+* Fri: Finished refactoring and worked on adding in the binder types (forall, exists, lambda). I've been having some problems with these so it threw me off track a bit.
 ...
