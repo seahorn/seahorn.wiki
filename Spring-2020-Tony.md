@@ -73,3 +73,7 @@ Worked on new task. Attempted to compile CADET_3 but ran into some trouble. Work
 **Monday**: Worked on fixing issues with some test cases. Tests that returned a function call failed
 
 **Tuesday**: Finished fixing test cases. Applied suggestions from pr.
+
+**Wednesday**:Started work on fixing the object oriented test cases
+
+**Thursday** finished fixing test cases. All test cases now work
