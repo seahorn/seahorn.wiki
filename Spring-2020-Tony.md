@@ -77,3 +77,5 @@ Worked on new task. Attempted to compile CADET_3 but ran into some trouble. Work
 **Wednesday**:Started work on fixing the object oriented test cases
 
 **Thursday** finished fixing test cases. All test cases now work
+
+**Friday**: Started work on implementing BOOL_XOR BOOL_AND and BOOL_OR operations
