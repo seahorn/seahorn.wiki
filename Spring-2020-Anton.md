@@ -30,3 +30,7 @@
 ## Week 5
 - **Monday:** Managed to generate specs using this small program: https://github.com/agurfinkel/libc-stubs/blob/master/scripts/mksea_spec.cpp
 - **Tuesday:** Had a bit of trouble compiling the specs, tried some different things, almost all specs are compiling by eod. Looked around seadsa to see how I would go about identifying and replacing calls to libstdc functions with the specs I had generated.
+- **Friday:** Began work on replacing external library calls' analysis with local analysis from spec
+
+## Week 6
+- **Monday:** Continuing implementing replacing functions with their specs. I have a good idea of how to do this after some brief reading of how the analysis is performed and I expect that things should be completed pretty smoothly.
