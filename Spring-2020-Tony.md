@@ -86,4 +86,6 @@ Worked on new task. Attempted to compile CADET_3 but ran into some trouble. Work
 
 **Tuesday - Wednesday** : Continued trying to run ghidrall on CGC binaries. I implemented operations as I went along. I kept facing the recurring issue of some memory addresses being referenced that did not exist.
 
-**Thursday**: Started work on resolving the memory reference issue. 
+**Thursday**: Continued implementing some other operations, but I still need a way to test them. I faced the recurring issue of the decompiled code blocks being labelled incorrectly. I decided to start working on resolving this memory reference issue in order to allow Ghidrall to scale to larger programs.
+
+**Friday**: I am continuing to work this memory disjointed issue. I ran through an execution of the program through gdb and understand where the memory labels are coming from. I am still working on understanding why these labels are incorrect
