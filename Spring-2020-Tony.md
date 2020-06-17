@@ -89,3 +89,7 @@ Worked on new task. Attempted to compile CADET_3 but ran into some trouble. Work
 **Thursday**: Continued implementing some other operations, but I still need a way to test them. I faced the recurring issue of the decompiled code blocks being labelled incorrectly. I decided to start working on resolving this memory reference issue in order to allow Ghidrall to scale to larger programs.
 
 **Friday**: I am continuing to work this memory disjointed issue. I ran through an execution of the program through gdb and understand where the memory labels are coming from. I am still working on understanding why these labels are incorrect
+
+## Week 7
+
+**Monday - Tuesday**: I am attempting to get Ghidrall to successfully lift the binaries in the challenge binary set. I am adding issues as they appear and fixing them
