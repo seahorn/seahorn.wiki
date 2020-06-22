@@ -33,5 +33,11 @@
 ## Week 6
 * Mon: Finished up what I was working on with the typechecker. Submitted a pr
 * Tues: Worked on pr fixes. I also got some stuff cleared up that I didn't really understand such as binders which should hopefully resolve some problems with the typechecker that I was having
-* Wed + Thurs: Continued working on the pr fixes. Also added in functional types and made it work with lambdas, and fdecls. Now I just need to rebase to resolve the merge conflicts and add in the new typechecking. 
+* Wed - Fri: Continued working on the pr fixes. Also added in functional types and made it work with lambdas, and fdecls. Now I just need to rebase to resolve the merge conflicts and add in the new typechecking. 
 I also noticed that there is some weird behavior when caching errors that I'll need to think about. Normally it will store the bottom most error that it finds but this doesn't always happen when you typecheck an expression that already has errors cached
+
+## Week 7
+* Mon-Fri: Finished up the type checker
+
+## Week 8
+* Mon: Started working on the hex dumper. Looked through everything to figure out where any relevant stuff was in the code and started a basic implementation of it.
