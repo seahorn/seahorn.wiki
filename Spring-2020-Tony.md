@@ -93,3 +93,5 @@ Worked on new task. Attempted to compile CADET_3 but ran into some trouble. Work
 ## Week 7
 
 **Monday - Tuesday**: I am attempting to get Ghidrall to successfully lift the binaries in the challenge binary set. I am adding issues as they appear and fixing them
+
+**Wednesday - Friday**: I tried continuing to extend Ghidrall to work on the challenge binaries. I was trying to resolve issues with incompatible types. A lot of the tests would fail verification because of this. I was not able to fix a lot of these issues and it is still failing
