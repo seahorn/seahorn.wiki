@@ -41,3 +41,5 @@ I also noticed that there is some weird behavior when caching errors that I'll n
 
 ## Week 8
 * Mon: Started working on the hex dumper. Looked through everything to figure out where any relevant stuff was in the code and started a basic implementation of it.
+* Tues: Fixed a bug with the type checker. It didn't account for different types of numbers being used together (eg. unsigned + mpz). Also continued on the hex dumper
+* Wed - Fri: Continued with the hex dumper. I got some stuff clarified such as making it for more specific cases because making it too general would be hard. I worked on making it work for store with arrays. It'll map the indices mentioned in store to the values. I need to go through seahorn and find which expressions are used so I can see if there's anything else to expand it to
