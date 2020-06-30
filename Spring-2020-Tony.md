@@ -104,7 +104,7 @@ Worked on new task. Attempted to compile CADET_3 but ran into some trouble. Work
 
 ## Week 9
 
-**Monday**:
+**Monday**: Working on developing a metric to compare the output of Ghidrall to that of source. Started working with the test cases as they work with Ghidrall currently.
 
 **Tuesday**:
 
