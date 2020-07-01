@@ -43,3 +43,7 @@ I also noticed that there is some weird behavior when caching errors that I'll n
 * Mon: Started working on the hex dumper. Looked through everything to figure out where any relevant stuff was in the code and started a basic implementation of it.
 * Tues: Fixed a bug with the type checker. It didn't account for different types of numbers being used together (eg. unsigned + mpz). Also continued on the hex dumper
 * Wed - Fri: Continued with the hex dumper. I got some stuff clarified such as making it for more specific cases because making it too general would be hard. I worked on making it work for store with arrays. It'll map the indices mentioned in store to the values. I need to go through seahorn and find which expressions are used so I can see if there's anything else to expand it to
+
+## Week 9
+* Mon: Spent some time trying to track down a typechecker bug relating to set on finite maps that Isabelle showed me. It turns out that the test case might have not been well-formed so for the time being I'm not completely sure what the bug is. I also worked on the hex dumper.
+* Tues: worked on the hex dumper. I cleaned up some stuff and added in the values for constant arrays. I'm planning on adding in finite maps, and I still have to search through seahorn to see if there's anything else that would fit in well with it. 
