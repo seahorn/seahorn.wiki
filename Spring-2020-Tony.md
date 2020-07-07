@@ -106,10 +106,10 @@ Worked on new task. Attempted to compile CADET_3 but ran into some trouble. Work
 
 **Monday**: Working on developing a metric to compare the output of Ghidrall to that of source. Started working with the test cases as they work with Ghidrall currently.
 
-**Tuesday**:
+ **Tuesday - Friday**: developed first implementation. Received feedback. Using the Weisfeiler-Leman graph kernal to compare the graphs of programs was suggested
 
-**Wednesday**:
+## Week 10
 
-**Thursday**:
+**Monday**: Explored an alternative to Weisfeiler-Leman graph kernal, based on instruction dependency graphs that had been reduced based on transitivity. This method seemed quite promising, but ultimately decided against as implementation is quite complicated and involved. Going back to the Weisfeiler-Leman graph kernal.
 
-**Friday**:
+**Tuesday**: Attempting to implement Weisfeiler-Leman graph algorithm on memory graphs produced by sea-dsa.
