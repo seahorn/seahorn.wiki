@@ -133,5 +133,7 @@ The algorithm should iterate as many times as there are nodes. In each iteration
 **Obtaining comparison score**
 After the initialization and iteration stages, you should have a count of the number of nodes of each colour at each iteration. An example of this histogram vector is as follows: [{'1':2,'2':2,'3':4}, {'4':2,'5':6}]. This sample histogram vector can be interpreted as saying that in the 0th iteration, there were 2 nodes of colour '1', 2 of colour '2' and 4 of colour '4'. In the 1st iteration there were 2 nodes of colour '4' and 6 nodes of colour '5'. 
 When comparing two graphs, each graph will contain its own histogram vector. The similarity score of two graphs is defined as follows:
-w_0*(V_0*V_0') + w_1*(V_1*V_1') + w_2*(V_2*V_2') ...
+![WL_algo](https://user-images.githubusercontent.com/32112423/88186255-f6276800-cc02-11ea-876f-4844d82c2dfa.PNG) where K is defined as follows:
+![image](https://user-images.githubusercontent.com/32112423/88186935-dfcddc00-cc03-11ea-95d5-d224d7338229.png). v(Gi) refers to the histogram vector of graph G at iteration i. The weights were chosen to be uniform such that the final similarity score was a number between 0 and 1, with 1 being the most similar and 0 being the least similar.
 
+The histogram vectors of each graph should be matched up. This means that you only consider the first N iterations of each graph where N is smaller number of iterations between the two graphs. When comparing a particular iteration, if there are colours missing from the vector of one graph that is contained in the vector of the other graph, the missing colour should be added with a count of 0 assigned to it.
