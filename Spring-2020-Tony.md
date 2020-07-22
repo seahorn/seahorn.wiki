@@ -113,3 +113,25 @@ Worked on new task. Attempted to compile CADET_3 but ran into some trouble. Work
 **Monday**: Explored an alternative to Weisfeiler-Leman graph kernal, based on instruction dependency graphs that had been reduced based on transitivity. This method seemed quite promising, but ultimately decided against as implementation is quite complicated and involved. Going back to the Weisfeiler-Leman graph kernal.
 
 **Tuesday**: Attempting to implement Weisfeiler-Leman graph algorithm on memory graphs produced by sea-dsa.
+
+**Wednesday-Friday**: Implemented WL algorithm for mem-graphs as well. Developed two modes for applying WL
+
+## Overview of Weisfeiler-Leman (WL) Algorithm for graph comparison:
+[The paper on which this algorithm is based](https://www.researchgate.net/publication/302590938_Detecting_Similar_Programs_via_The_Weisfeiler-Leman_Graph_Kernel)
+
+The WL algorithm for graph comparison can be split into three main parts:
+1. Initialization
+2. Iteration
+3. Obtaining comparison score.
+
+**Initialization**
+In the initialization stage, each node in the graph is assigned a 'colour'. This colour can be anything, but I used the degree of each node to be the initial colour for one implementation and a hash of the node label in another scheme. After assigning an initial colour to each node a mulitset (A multiset is a set that allows duplicates) of the node's neighbours' colours must be assigned to each node. The algorithm should keep track of the number of nodes of each colour.  
+
+**Iteration**
+The algorithm should iterate as many times as there are nodes. In each iteration, the colour of each node is updated by compressing the node's current colour and the current multiset. Once the colour of each node is updated, their multiset should also be updated. There are several ways of compressing the node's current colour and multiset to obtain it's new colour. One way is to simply hash the multiset and colour together. Another way is to keep track of each unique colour , multiset pair and map it to a counter number. Every time a new colour multiset pair is found, the counter is iterated and that number is assigned to that pair. In each iteration, the algorithm should keep track of the number of nodes of each colour
+
+**Obtaining comparison score**
+After the initialization and iteration stages, you should have a count of the number of nodes of each colour at each iteration. An example of this histogram vector is as follows: [{'1':2,'2':2,'3':4}, {'4':2,'5':6}]. This sample histogram vector can be interpreted as saying that in the 0th iteration, there were 2 nodes of colour '1', 2 of colour '2' and 4 of colour '4'. In the 1st iteration there were 2 nodes of colour '4' and 6 nodes of colour '5'. 
+When comparing two graphs, each graph will contain its own histogram vector. The similarity score of two graphs is defined as follows:
+w_0*(V_0*V_0') + w_1*(V_1*V_1') + w_2*(V_2*V_2') ...
+
