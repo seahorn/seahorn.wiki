@@ -6,7 +6,7 @@
 P    ::= F
 F    ::= fun main() BB+
 BB   ::= L : PHI+ S+ BR?
-BR   ::= br c, L,  L
+BR   ::= br E, L,  L | br L
 PHI  ::= R = phi [R, L]+ | M = phi [M, L]+
 S    ::= RDEF | MDEF | VS
 RDEF ::=   R = E
