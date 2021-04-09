@@ -13,6 +13,7 @@ RDEF ::=   R = E
          | R = alloca R in M to M
          | R = malloc R in M to M
          | R = load R from M
+         | M = free R in M
 MDEF ::= M = store R, R from M
 VS   ::= assert R | assume R
 E    ::= expressions
