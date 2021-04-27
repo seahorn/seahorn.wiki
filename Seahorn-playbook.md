@@ -200,18 +200,3 @@ verifier.error.split:                             ; preds = %verifier.error
   ret i32 42
 }
 ```
-
-## Single Assert Form
-
-```
-sea bpf ~/seahorn/example.c --log=opsem --keep-temp --temp-dir=/tmp/example --oll=/tmp/example.sa.ll
-```
-
-
-```
-
-```
-
-## Single Assume Single Assert Form
-
-
