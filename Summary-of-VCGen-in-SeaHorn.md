@@ -10,10 +10,10 @@ BR   ::= br E, L,  L | br L
 PHI  ::= R = phi [R, L]+ | M = phi [M, L]+
 S    ::= RDEF | MDEF | VS
 RDEF ::=   R = E
-         | R = alloca R in M to M
-         | R = malloc R in M to M
-         | R = load R from M
-         | M = free R in M
+         | R, M = alloca R, M
+         | R, M = malloc R, M
+         | R, M = load R, M
+         | M = free R, M
 MDEF ::= M = store R, R from M
 VS   ::= assert R | assume R
 E    ::= expressions
@@ -46,7 +46,7 @@ A definition statement `R = E` assigns to the register `R` the result of
 expression `E`. We assume that `E` includes the usual set of expressions
 including arithmetic, bitwise operations, and cast operations, and pointer
 arithmetic. We write `R in E` to indicate that a register `R` appears in
-an expression `E`.
+an expression `E`. __TODO: where is this needed?__
 
 There are two allocation statements `alloca` and `malloc` that allocate memory
 on the stack and the heap, respectively. They are annotated with a memory
