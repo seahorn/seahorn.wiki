@@ -14,7 +14,7 @@ RDEF ::=   R = E
          | R, M = malloc R, M
          | R, M = load R, M
          | M = free R, M
-MDEF ::= M = store R, R from M
+MDEF ::= M = store R, M
 VS   ::= assert R | assume R
 E    ::= expressions
 L    ::= label
@@ -122,28 +122,28 @@ entry:
   M0 = mem.init()
   %0 = nd_char()
   %1 = %0 != 0
-  assume(i1 %1)
+  assume(%1)
   %2 = %0 < 10
-  assume(i1 %2)
+  assume(%2)
   %3 = nd_bool()
   br i1 %3, label %4, label %5
 
 4:         
-  %malloc2.i, M1 = alloca [2 x i8], M0
+  %malloc2.i, M1 = alloca 2 * sizeof(char), M0
   br label %6
 
 5:         
-  %malloc1.i, M2 = alloca [1 x i8], M0
+  %malloc1.i, M2 = alloca sizeof(char), M0
   br label %6
 
 6:         
   M3 = phi [ M1, %4 ], [ M2, %5 ]
-  %7 = phi i8* [ %malloc2.i, %4 ], [ %malloc1.i, %5 ]
-  M4 = store i8 %0, i8* %7, align 1, M3
+  %7 = phi [ %malloc2.i, %4 ], [ %malloc1.i, %5 ]
+  M4 = store %0, %7, M3
   %8 = %7 + 1
-  M5 = store i8 0, i8* %8, M4
+  M5 = store 0, %8, M4
   %9 = %0 < 10
-  br i1 %9, label %10, label %verifier.error
+  br %9, label %10, label %verifier.error
 
 10:
   assume(false)
@@ -151,7 +151,7 @@ entry:
 
 verifier.error:
   assert(false)
-  ret i32 42
+  ret 42
 }
 ```
 
@@ -172,22 +172,22 @@ entry:
   %0 = nd_char()
   %4 = %0 > 0 && %0 < 10
   %5 = nd_bool()
-  br i1 %5, label %6, label %7
+  br %5, label %6, label %7
 
 6:
-  %malloc2.i, M1 = alloca [2 x i8], M0  ;; syntax is reg, out_mem = alloca size, in_mem
+  %malloc2.i, M1 = alloca 2 * sizeof(char), M0  ;; syntax is reg, out_mem = alloca size, in_mem
   br label %8
 
 7:
-  %malloc1.i, M2 = alloca [1 x i8], M0
+  %malloc1.i, M2 = alloca sizeof(char), M0
   br label %8
 
 8:
   M3 = phi [ M1, %6 ], [ M2, %7 ]  ;; mem_reg phi node
   %9 = phi [ %malloc2.i, %6 ], [ %malloc1.i, %7 ] ;; scalar_reg phi node
-  M4 = store i8 %0, i8* %9, M3
+  M4 = store %0, %9, M3
   %10 = %9 + 1
-  M5 = store i8 0, i8* %10, M4
+  M5 = store 0, %10, M4
   %11 = %0 < 10
   br i1 %11, label %12, label %verifier.error
 
@@ -197,7 +197,7 @@ entry:
 
 verifier.error:
   %assume.flag.0 = phi [ %13, %12 ], [ %4, %8 ]
-  assume(i1 %assume.flag.0)
+  assume(%assume.flag.0)
   assert(0)
   ret i32 42
 }
@@ -221,24 +221,24 @@ entry:
   %0 = nd_char()
   %4 = %0 > 0 && %0 < 10
   %5 = nd_bool()
-  br i1 %5, label %6, label %7  ;; br ignored
+  br %5, label %6, label %7  ;; br ignored
 
 6:
-  %malloc2.i, M1 = alloca [2 x i8], M0  ;; syntax is reg, out_mem = alloca size, in_mem
+  %malloc2.i, M1 = alloca 2 * sizeof(char), M0  ;; syntax is reg, out_mem = alloca size, in_mem
   br label %8
 
 7:
-  %malloc1.i, M2 = alloca [1 x i8], M0
+  %malloc1.i, M2 = alloca sizeof(char), M0
   br label %8  ;; br ignored
 
 8:
   M3 = select %5, M1, M2  ;; mem_reg gssa node
   %9 = select %5, %malloc2.i, %malloc1.i  ;; scalar_reg gssa node
-  M4 = store i8 %0, i8* %9, M3
+  M4 = store %0, %9, M3
   %10 = %9 + 1
-  M5 = store i8 0, i8* %10, M4
+  M5 = store i8 0, %10, M4
   %11 = %0 < 10
-  br i1 %11, label %12, label %verifier.error  ;; br ignored
+  br %11, label %12, label %verifier.error  ;; br ignored
 
 12:
   %13 = false
@@ -247,9 +247,9 @@ entry:
 verifier.error:
   %assume.flag.0 = select %11, %13, %4
   
-  assume(i1 %assume.flag.0)
+  assume(%assume.flag.0)
   assert(0)
-  ret i32 42
+  ret 42
 }
 ```
 
@@ -304,7 +304,7 @@ entry:
   (+)*%9 = select %5, %malloc2.i, %malloc1.i  ;; scalar_reg gssa node
   (-)M4 = store i8 %0, i8* %9, M3  ;; ignored
   (+)*%10 = %9 + 1
-  (+)M5 = store i8 0, i8* %10, M4  ;; ignored
+  (-)M5 = store i8 0, i8* %10, M4  ;; ignored
   (+)*%11 = %0 < 10
   (+)*%13 = false
   (+)*%assume.flag.0 = select %11, %13, %4
