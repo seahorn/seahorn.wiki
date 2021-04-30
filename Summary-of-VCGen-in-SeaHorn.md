@@ -164,6 +164,45 @@ A program can be transformed to SASA form by adding a stack allocated variable
 `assume_flag` to keep track the conjunction of values all of the assumptions
 along an execution and using the single assume to check that the flag is true.
 
+```
+;; SASA
+define main() {
+entry:
+  M0 = mem.init()
+  %0 = nd_char()
+  %4 = %0 > 0 && %0 < 10
+  %5 = nd_bool()
+  br i1 %5, label %6, label %7
+
+6:
+  %malloc2.i, M1 = alloca [2 x i8], M0  ;; syntax is reg, out_mem = alloca size, in_mem
+  br label %8
+
+7:
+  %malloc1.i, M2 = alloca [1 x i8], M0
+  br label %8
+
+8:
+  M3 = phi [ M1, %6 ], [ M2, %7 ]  ;; mem_reg phi node
+  %9 = phi [ %malloc2.i, %6 ], [ %malloc1.i, %7 ] ;; scalar_reg phi node
+  M4 = store i8 %0, i8* %9, M3
+  %10 = %9 + 1
+  M5 = store i8 0, i8* %10, M4
+  %11 = %0 < 10
+  br i1 %11, label %12, label %verifier.error
+
+12:
+  %13 = false
+  br label %verifier.error
+
+verifier.error:
+  %assume.flag.0 = phi [ %13, %12 ], [ %4, %8 ]
+  assume(i1 %assume.flag.0)
+  assert(0)
+  ret i32 42
+}
+```
+
 ### Gated Single Static Assignment Form
 A (loop-free) program is in a Gated Single Static Assignment (GSSA) form if it
 contains no phi-statements. The name _gated_ comes from replacing PHI-nodes by
