@@ -82,7 +82,29 @@ using an alias analysis algorithm. We use SeaDsa, a variant of DSA for that.
 ## Pre-processing
 
 The first step in VCGen is to simplify the program into a more restricted form.
-This is done through a series of transformations.
+This is done through a series of transformations. Let us follow along with an example that is transformed from C.
+
+```
+#include <seahorn/seahorn.h>
+#include <stdint.h>
+#include <stdlib.h>
+
+bool nd_bool(void);
+uint8_t nd_char(void);
+
+int main() {
+  uint8_t x = nd_char();
+  assume(x > 0);
+  assume(x < 10);
+  uint8_t *p =
+      nd_bool() ? malloc(2 * sizeof(uint8_t)) : malloc(sizeof(uint8_t));
+  *p = x;
+  *(p + 1) = 0;
+  sassert(*p > -1 && *p < 10);
+  sassert(*(p + 1) == 0);
+  return 0;
+}
+```
 
 ### Single Assert Form
 A program is in a Single Assert (SA) form if it contains only one `assert`
@@ -92,6 +114,46 @@ block.
 Every program can be transformed into SA form by adding a stack allocated
 variable `error_flag` to keep track of whether an assert statement has failed,
 and asserting that `error_flag` is false at the end of the program.
+
+```
+;; SA
+define main() {
+entry:
+  M0 = mem.init()
+  %0 = nd_char()
+  %1 = %0 != 0
+  assume(i1 %1)
+  %2 = %0 < 10
+  assume(i1 %2)
+  %3 = nd_bool()
+  br i1 %3, label %4, label %5
+
+4:         
+  %malloc2.i, M1 = alloca [2 x i8], M0
+  br label %6
+
+5:         
+  %malloc1.i, M2 = alloca [1 x i8], M0
+  br label %6
+
+6:         
+  M3 = phi [ M1, %4 ], [ M2, %5 ]
+  %7 = phi i8* [ %malloc2.i, %4 ], [ %malloc1.i, %5 ]
+  M4 = store i8 %0, i8* %7, align 1, M3
+  %8 = %7 + 1
+  M5 = store i8 0, i8* %8, M4
+  %9 = %0 < 10
+  br i1 %9, label %10, label %verifier.error
+
+10:
+  assume(false)
+  br label %verifier.error
+
+verifier.error:
+  assert(false)
+  ret i32 42
+}
+```
 
 ### Single Assume Single Assert Form
 A program is in a Single Assume Single Assert (SASA) form if it is in SA form,
@@ -112,6 +174,46 @@ LLVM, these are called select, and have the form `x = select c, x, y`.
 There are known algorithms to compute GSSA from SSA form. We use ThinedGSSA form
 from some paper (find citation).
 
+```
+;; gssa
+define main() {
+entry:
+  M0 = mem.init()
+  %0 = nd_char()
+  %4 = %0 > 0 && %0 < 10
+  %5 = nd_bool()
+  br i1 %5, label %6, label %7  ;; br ignored
+
+6:
+  %malloc2.i, M1 = alloca [2 x i8], M0  ;; syntax is reg, out_mem = alloca size, in_mem
+  br label %8
+
+7:
+  %malloc1.i, M2 = alloca [1 x i8], M0
+  br label %8  ;; br ignored
+
+8:
+  M3 = select %5, M1, M2  ;; mem_reg gssa node
+  %9 = select %5, %malloc2.i, %malloc1.i  ;; scalar_reg gssa node
+  M4 = store i8 %0, i8* %9, M3
+  %10 = %9 + 1
+  M5 = store i8 0, i8* %10, M4
+  %11 = %0 < 10
+  br i1 %11, label %12, label %verifier.error  ;; br ignored
+
+12:
+  %13 = false
+  br label %verifier.error
+
+verifier.error:
+  %assume.flag.0 = select %11, %13, %4
+  
+  assume(i1 %assume.flag.0)
+  assert(0)
+  ret i32 42
+}
+```
+
 ### Pure Dataflow Form
 A loop free program is in a Pure Dataflow form (PD) if it is in SASA form and
 has a single basic block (and, therefore, no branch instructions). PD form can
@@ -119,10 +221,60 @@ be computed by first putting the program into SASA form, then GSSA form, and
 removing all branch instructions and merging all other instructions into a
 single basic block.
 
+```
+;; PD
+define main() {
+entry:
+  M0 = mem.init()
+  %0 = nd_char()
+  %4 = %0 > 0 && %0 < 10
+  %5 = nd_bool()
+  %malloc2.i, M1 = alloca [2 x i8], M0  ;; syntax is reg, out_mem = alloca size, in_mem
+  %malloc1.i, M2 = alloca [1 x i8], M0
+  M3 = select %5, M1, M2  ;; mem_reg gssa node
+  %9 = select %5, %malloc2.i, %malloc1.i  ;; scalar_reg gssa node
+  M4 = store i8 %0, i8* %9, M3
+  %10 = %9 + 1
+  M5 = store i8 0, i8* %10, M4
+  %11 = %0 < 10
+  %13 = false
+  %assume.flag.0 = select %11, %13, %4
+  assume(i1 %assume.flag.0)
+  assert(0)
+  ret i32 42
+}
+```
+
 ### Reduced Pure Dataflow Form
 A program in PD form is reduced if every definition in it appears on a def-use
 chain of either the assumption or the assertion. The transformation to put a
 program into reduced form is called Cone of Influence (COI) reduction.
+
+A `(+)` in front of the statement denotes that the statement is considered in the COI, a `(-)` denotes it is not considered.
+```
+;; Reduced PD
+define main() {
+entry:
+  (+)M0 = mem.init()
+  (+)%0 = nd_char()
+  (+)%4 = %0 > 0 && %0 < 10
+  (+)%5 = nd_bool()
+  (+)%malloc2.i, M1 = alloca [2 x i8], M0  ;; syntax is reg, out_mem = alloca size, in_mem
+  (+)%malloc1.i, M2 = alloca [1 x i8], M0
+  (-)M3 = select %5, M1, M2  ;; mem_reg gssa node - ignored
+  (+)*%9 = select %5, %malloc2.i, %malloc1.i  ;; scalar_reg gssa node
+  (-)M4 = store i8 %0, i8* %9, M3  ;; ignored
+  (+)*%10 = %9 + 1
+  (+)M5 = store i8 0, i8* %10, M4  ;; ignored
+  (+)*%11 = %0 < 10
+  (+)*%13 = false
+  (+)*%assume.flag.0 = select %11, %13, %4
+  (+)*assume(i1 %assume.flag.0)
+  (+)*assert(0)
+  ret i32 42
+}
+```
+
 
 ## VCGen for Reduced Pure Dataflow Programs
 A program in PD form is a sequence of definitions, followed by an `assume r0;
