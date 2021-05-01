@@ -12,9 +12,9 @@ S    ::= RDEF | MDEF | VS
 RDEF ::=   R = E
          | R, M = alloca R, M
          | R, M = malloc R, M
-         | R, M = load R, M
-         | M = free R, M
-MDEF ::= M = store R, M
+         | R = load R in M, M
+         | M = free R in M, M
+MDEF ::= M = store R, R in M, M
 VS   ::= assert R | assume R
 E    ::= expressions
 L    ::= label
@@ -46,7 +46,7 @@ A definition statement `R = E` assigns to the register `R` the result of
 expression `E`. We assume that `E` includes the usual set of expressions
 including arithmetic, bitwise operations, and cast operations, and pointer
 arithmetic. We write `R in E` to indicate that a register `R` appears in
-an expression `E`. __TODO: where is this needed?__
+an expression `E`.
 
 There are two allocation statements `alloca` and `malloc` that allocate memory
 on the stack and the heap, respectively. They are annotated with a memory
@@ -82,7 +82,7 @@ using an alias analysis algorithm. We use SeaDsa, a variant of DSA for that.
 ## Pre-processing
 
 The first step in VCGen is to simplify the program into a more restricted form.
-This is done through a series of transformations. Let us follow along with an example that is transformed from C.
+This is done through a series of transformations. Let us follow along with an example that is transformed from `C`.
 
 ```
 #include <seahorn/seahorn.h>
@@ -104,6 +104,91 @@ int main() {
   sassert(*(p + 1) == 0);
   return 0;
 }
+```
+
+### Source form
+This is the starting program converted from the above `C` code.
+
+
+```
+define dso_local i32 @main() #0 {
+  M0 = mem.init()
+  %1, M1 = alloca sizeof(int), M0
+  %2, M2 = alloca sizeof(char), M1
+  %3, M3 = alloca sizeof(char *), M2
+  M4 = store i32 0, %1, M3
+  %4 = nd_char()
+  M5 = store %4, %2, M4
+  %5 = load %2, M5
+  %6 = %5
+  %7 = %6 > 0
+  assume(%7)
+  %8 = load %2, M5
+  %9 = %8
+  %10 = %9 < 10
+  assume(%10)
+  %11 = %3
+  %12 = nd_bool()
+  br i1 %12, label %13, label %15
+
+13:
+  %14, M6 = alloca 2 * sizeof(char), M5
+  br label %17
+
+15:
+  %16, M7 = alloca sizeof(char), M5
+  br label %17
+
+17:
+  M8 = phi [ M6, %13 ], [ M7, %15 ]
+  %18 = phi [ %14, %13 ], [ %16, %15 ]
+  M9 = store %18, %3, M8
+  %19 = load %2, M9
+  %20 = load %3, M9
+  M10 = store %19, %20, M9
+  %21 = load %3, M10
+  %22 = %21 + 1
+  M11 = store 0, %22, M10
+  %23 = load %3, M11
+  %24 = load %23, M11
+  %25 = %24
+  %26 = %25 > -1
+  br %26, label %27, label %32
+
+27:
+  %28 = load %3, M11
+  %29 = load %28, M11
+  %30 = %29
+  %31 = %30 < 10
+  br %31, label %33, label %32
+
+32:
+  VERIFIER_error()
+  br label %33
+
+33:
+  %34 = phi [ true, %27 ], [ false, %32 ]
+  %35 = %34
+  %36 = load %3, M11
+  %37 = %36 + 1
+  %38 = load %37, M11
+  %39 = %38
+  %40 = %39 == 0
+  br %40, label %42, label %41
+
+41:                                               ; preds = %33
+  VERIFIER_error()
+  br label %42
+
+42:                                               ; preds = %41, %33
+  %43 = phi i1 [ true, %33 ], [ false, %41 ]
+  %44 = %43
+  M12 = store 0, %1, M11
+  %45 = %3
+  %46 = load %1, M12
+  ret i32 %46
+}
+
 ```
 
 ### Single Assert Form
