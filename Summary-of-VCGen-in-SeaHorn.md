@@ -112,85 +112,85 @@ This is the starting program converted from the above `C` code.
 ```
 define dso_local i32 @main() #0 {
   M0 = mem.init()
-  %1, M1 = alloca sizeof(int), M0
-  %2, M2 = alloca sizeof(char), M1
-  %3, M3 = alloca sizeof(char *), M2
-  M4 = store i32 0, %1, M3
-  %4 = nd_char()
-  M5 = store %4, %2, M4
-  %5 = load %2, M5
-  %6 = %5
-  %7 = %6 > 0
-  assume(%7)
-  %8 = load %2, M5
-  %9 = %8
-  %10 = %9 < 10
-  assume(%10)
-  %11 = %3
-  %12 = nd_bool()
-  br i1 %12, label %13, label %15
+  R1, M1 = alloca sizeof(int), M0
+  R2, M2 = alloca sizeof(char), M1
+  R3, M3 = alloca sizeof(char *), M2
+  M4 = store i32 0, R1, M3
+  R4 = nd_char()
+  M5 = store R4, R2, M4
+  R5 = load R2, M5
+  R6 = R5
+  R7 = R6 > 0
+  assume(R7)
+  R8 = load R2, M5
+  R9 = R8
+  R10 = R9 < 10
+  assume(R10)
+  R11 = R3
+  R12 = nd_bool()
+  br i1 R12, label 13, label 15
 
 13:
-  %14, M6 = alloca 2 * sizeof(char), M5
-  br label %17
+  R14, M6 = alloca 2 * sizeof(char), M5
+  br label 17
 
 15:
-  %16, M7 = alloca sizeof(char), M5
-  br label %17
+  R16, M7 = alloca sizeof(char), M5
+  br label 17
 
 17:
-  M8 = phi [ M6, %13 ], [ M7, %15 ]
-  %18 = phi [ %14, %13 ], [ %16, %15 ]
-  M9 = store %18, %3, M8
-  %19 = load %2, M9
-  %20 = load %3, M9
-  M10 = store %19, %20, M9
-  %21 = load %3, M10
-  %22 = %21 + 1
-  M11 = store 0, %22, M10
-  %23 = load %3, M11
-  %24 = load %23, M11
-  %25 = %24
-  %26 = %25 > 0
-  br %26, label %27, label %32
+  M8 = phi [ M6, R13 ], [ M7, R15 ]
+  R18 = phi [ R14, R13 ], [ R16, R15 ]
+  M9 = store R18, R3, M8
+  R19 = load R2, M9
+  R20 = load R3, M9
+  M10 = store R19, R20, M9
+  R21 = load R3, M10
+  R22 = R21 + 1
+  M11 = store 0, R22, M10
+  R23 = load R3, M11
+  R24 = load R23, M11
+  R25 = R24
+  R26 = R25 > 0
+  br R26, label 27, label 32
 
 27:
-  %28 = load %3, M11
-  %29 = load %28, M11
-  %30 = %29
-  %31 = %30 < 10
-  br %31, label %33, label %32
+  R28 = load R3, M11
+  R29 = load R28, M11
+  R30 = R29
+  R31 = R30 < 10
+  br R31, label 33, label 32
 
 32:
   assert(false)
-  br label %33
+  br label 33
 
 33:
-  %34 = phi [ true, %27 ], [ false, %32 ]
-  %35 = %34
-  %36 = load %3, M11
-  %37 = %36 + 1
-  %38 = load %37, M11
-  %39 = %38
-  %40 = %39 == 0
-  br %40, label %42, label %41
+  R34 = phi [ true, R27 ], [ false, R32 ]
+  R35 = R34
+  R36 = load R3, M11
+  R37 = R36 + 1
+  R38 = load R37, M11
+  R39 = R38
+  R40 = R39 == 0
+  br R40, label 42, label 41
 
-41:                                               ; preds = %33
+41:                                               ; preds = R33
   assert(false)
-  br label %42
+  br label 42
 
-42:                                               ; preds = %41, %33
-  %43 = phi i1 [ true, %33 ], [ false, %41 ]
-  %44 = %43
-  M12 = store 0, %1, M11
-  %45 = %3
-  %46 = load %1, M12
-  ret i32 %46
+42:                                               ; preds = R41, R33
+  R43 = phi i1 [ true, R33 ], [ false, R41 ]
+  R44 = R43
+  M12 = store 0, R1, M11
+  R45 = R3
+  R46 = load R1, M12
+  ret i32 R46
 }
 
 ```
 
-### Single Assert Form
+### Single Assert Form (SA)
 A program is in a Single Assert (SA) form if it contains only one `assert`
 statement, and the statement appears as the last statement in the last basic
 block. 
@@ -199,39 +199,41 @@ Every program can be transformed into SA form by adding a stack allocated
 variable `error_flag` to keep track of whether an assert statement has failed,
 and asserting that `error_flag` is false at the end of the program.
 
+The program in SA form above has two `assert` statements. These `assert` statements are replaced by a jump to a `verifier.error` BB which has a single `assert` statement. 
+
 ```
 ;; SA
 define main() {
 entry:
   M0 = mem.init()
-  %0 = nd_char()
-  %1 = %0 != 0
-  assume(%1)
-  %2 = %0 < 10
-  assume(%2)
-  %3 = nd_bool()
-  br i1 %3, label %4, label %5
+  R0 = nd_char()
+  R1 = R0 > 0
+  assume(R1)
+  R2 = R0 < 10
+  assume(R2)
+  R3 = nd_bool()
+  br i1 R3, label 4, label 5
 
 4:         
   p2, M1 = alloca 2 * sizeof(char), M0
-  br label %6
+  br label 6
 
 5:         
   p1, M2 = alloca sizeof(char), M0
-  br label %6
+  br label 6
 
 6:         
-  M3 = phi [ M1, %4 ], [ M2, %5 ]
-  %7 = phi [ p2, %4 ], [ p1, %5 ]
-  M4 = store %0, %7, M3
-  %8 = %7 + 1
-  M5 = store 0, %8, M4
-  %9 = %0 > 0 && %0 < 10
-  br %9, label %10, label %verifier.error
+  M3 = phi [ M1, R4 ], [ M2, R5 ]
+  R7 = phi [ p2, R4 ], [ p1, R5 ]
+  M4 = store R0, R7, M3
+  R8 = R7 + 1
+  M5 = store 0, R8, M4
+  R9 = R0 > 0 && R0 < 10
+  br R9, label 10, label Rverifier.error
 
 10:
   assume(false)
-  br label %verifier.error
+  br label verifier.error
 
 verifier.error:
   assert(false)
@@ -239,7 +241,7 @@ verifier.error:
 }
 ```
 
-### Single Assume Single Assert Form
+### Single Assume Single Assert Form (SASA)
 A program is in a Single Assume Single Assert (SASA) form if it is in SA form,
 contains a single `assume` statement immediately preceding the single `assert`
 statement.
@@ -248,46 +250,48 @@ A program can be transformed to SASA form by adding a stack allocated variable
 `assume_flag` to keep track the conjunction of values all of the assumptions
 along an execution and using the single assume to check that the flag is true.
 
+The source program above has two `assume` statements. These assumptions are accumulated over the program and stored in a single register `A`. This register is then passed to used in the `assume` statement. Thus a program with multiple `assume` statements now has a single assumption. 
+
 ```
 ;; SASA
 define main() {
 entry:
   M0 = mem.init()
-  %0 = nd_char()
-  %4 = %0 > 0 && %0 < 10
-  %5 = nd_bool()
-  br %5, label %6, label %7
+  R0 = nd_char()
+  R4 = R0 > 0 && R0 < 10
+  R5 = nd_bool()
+  br R5, label 6, label 7
 
 6:
   p2, M1 = alloca 2 * sizeof(char), M0  ;; syntax is reg, out_mem = alloca size, in_mem
-  br label %8
+  br label 8
 
 7:
   p1, M2 = alloca sizeof(char), M0
-  br label %8
+  br label 8
 
 8:
-  M3 = phi [ M1, %6 ], [ M2, %7 ]  ;; mem_reg phi node
-  %9 = phi [ p2, %6 ], [ p1, %7 ] ;; scalar_reg phi node
-  M4 = store %0, %9, M3
-  %10 = %9 + 1
-  M5 = store 0, %10, M4
-  %11 = %0 > 0 && %0 < 10
-  br i1 %11, label %12, label %verifier.error
+  M3 = phi [ M1, R6 ], [ M2, R7 ]  ;; mem_reg phi node
+  R9 = phi [ p2, R6 ], [ p1, R7 ] ;; scalar_reg phi node
+  M4 = store R0, R9, M3
+  R10 = R9 + 1
+  M5 = store 0, R10, M4
+  R11 = R0 > 0 && R0 < 10
+  br i1 R11, label 12, label verifier.error
 
 12:
-  %13 = false
-  br label %verifier.error
+  R13 = false
+  br label verifier.error
 
 verifier.error:
-  %assume.flag.0 = phi [ %13, %12 ], [ %4, %8 ]
-  assume(%assume.flag.0)
+  A = phi [ R13, R12 ], [ R4, R8 ]
+  assume(A)
   assert(0)
   ret i32 42
 }
 ```
 
-### Gated Single Static Assignment Form
+### Gated Single Static Assignment Form (GSSA)
 A (loop-free) program is in a Gated Single Static Assignment (GSSA) form if it
 contains no phi-statements. The name _gated_ comes from replacing PHI-nodes by
 special GAMMA-nodes in the original paper (add cite). However, in practice, the
@@ -297,102 +301,106 @@ LLVM, these are called select, and have the form `x = select c, x, y`.
 There are known algorithms to compute GSSA from SSA form. We use ThinedGSSA form
 from some paper (find citation).
 
+
+This transformation takes the above program in SASA form and replace `phi` nodes with `gamma` nodes. When processing a GSSA program, the `br` statements are ignored.
 ```
 ;; gssa
 define main() {
 entry:
   M0 = mem.init()
-  %0 = nd_char()
-  %4 = %0 > 0 && %0 < 10
-  %5 = nd_bool()
-  br %5, label %6, label %7  ;; br ignored
+  R0 = nd_char()
+  R4 = R0 > 0 && R0 < 10
+  R5 = nd_bool()
+  br R5, label 6, label 7  ;; br ignored
 
 6:
   p2, M1 = alloca 2 * sizeof(char), M0  ;; syntax is reg, out_mem = alloca size, in_mem
-  br label %8
+  br label 8
 
 7:
   p1, M2 = alloca sizeof(char), M0
-  br label %8  ;; br ignored
+  br label 8  ;; br ignored
 
 8:
-  M3 = select %5, M1, M2  ;; mem_reg gssa node
-  %9 = select %5, p2, p1  ;; scalar_reg gssa node
-  M4 = store %0, %9, M3
-  %10 = %9 + 1
-  M5 = store i8 0, %10, M4
-  %11 = %0 > 0 && %0 < 10
-  br %11, label %12, label %verifier.error  ;; br ignored
+  M3 = select R5, M1, M2  ;; mem_reg gssa node
+  R9 = select R5, p2, p1  ;; scalar_reg gssa node
+  M4 = store R0, R9, M3
+  R10 = R9 + 1
+  M5 = store i8 0, R10, M4
+  R11 = R0 > 0 && R0 < 10
+  br R11, label 12, label verifier.error  ;; br ignored
 
 12:
-  %13 = false
-  br label %verifier.error
+  R13 = false
+  br label verifier.error
 
 verifier.error:
-  %assume.flag.0 = select %11, %13, %4
+  A = select R11, R13, R4
   
-  assume(%assume.flag.0)
+  assume(A)
   assert(0)
   ret 42
 }
 ```
 
-### Pure Dataflow Form
+### Pure Dataflow Form (DF)
 A loop free program is in a Pure Dataflow form (PD) if it is in SASA form and
 has a single basic block (and, therefore, no branch instructions). PD form can
 be computed by first putting the program into SASA form, then GSSA form, and
 removing all branch instructions and merging all other instructions into a
 single basic block.
 
+This transformation does away with BB's altogether. It takes a program in GSSA form and coalesces all BBs such that there remains a single BB only. Since `phi` nodes have already been replaced by `gamma` nodes, there are no control flow decisions needed in the below program.
+
 ```
 ;; PD
 define main() {
 entry:
   M0 = mem.init()
-  %0 = nd_char()
-  %4 = %0 > 0 && %0 < 10
-  %5 = nd_bool()
+  R0 = nd_char()
+  R4 = R0 > 0 && R0 < 10
+  R5 = nd_bool()
   p2, M1 = alloca [2 x i8], M0  ;; syntax is reg, out_mem = alloca size, in_mem
   p1, M2 = alloca [1 x i8], M0
-  M3 = select %5, M1, M2  ;; mem_reg gssa node
-  %9 = select %5, p2, p1  ;; scalar_reg gssa node
-  M4 = store i8 %0, i8* %9, M3
-  %10 = %9 + 1
-  M5 = store i8 0, i8* %10, M4
-  %11 = %0 > 0 && %0 < 10
-  %13 = false
-  %assume.flag.0 = select %11, %13, %4
-  assume(i1 %assume.flag.0)
+  M3 = select R5, M1, M2  ;; mem_reg gssa node
+  R9 = select R5, p2, p1  ;; scalar_reg gssa node
+  M4 = store i8 R0, i8* R9, M3
+  R10 = R9 + 1
+  M5 = store i8 0, i8* R10, M4
+  R11 = R0 > 0 && R0 < 10
+  R13 = false
+  A = select R11, R13, R4
+  assume(i1 A)
   assert(0)
   ret i32 42
 }
 ```
 
-### Reduced Pure Dataflow Form
+### Reduced Pure Dataflow Form (DFCOI)
 A program in PD form is reduced if every definition in it appears on a def-use
 chain of either the assumption or the assertion. The transformation to put a
 program into reduced form is called Cone of Influence (COI) reduction.
 
-A `(+)` in front of the statement denotes that the statement is considered in the COI, a `(-)` denotes it is not considered.
+This transform reduces the number of instructions to be processed in DF program. A `(+)` in front of the statement denotes that the statement is considered in the COI, a `(-)` denotes it is not considered.
 ```
 ;; Reduced PD
 define main() {
 entry:
   (+)M0 = mem.init()
-  (+)%0 = nd_char()
-  (+)%4 = %0 > 0 && %0 < 10
-  (+)%5 = nd_bool()
+  (+)R0 = nd_char()
+  (+)R4 = R0 > 0 && R0 < 10
+  (+)R5 = nd_bool()
   (+)p2, M1 = alloca [2 x i8], M0  ;; syntax is reg, out_mem = alloca size, in_mem
   (+)p1, M2 = alloca [1 x i8], M0
-  (-)M3 = select %5, M1, M2  ;; mem_reg gssa node - ignored
-  (+)*%9 = select %5, p2, p1  ;; scalar_reg gssa node
-  (-)M4 = store i8 %0, i8* %9, M3  ;; ignored
-  (+)*%10 = %9 + 1
-  (-)M5 = store i8 0, i8* %10, M4  ;; ignored
-  (+)*%11 = %0 > 0 && %0 < 10
-  (+)*%13 = false
-  (+)*%assume.flag.0 = select %11, %13, %4
-  (+)*assume(i1 %assume.flag.0)
+  (-)M3 = select R5, M1, M2  ;; mem_reg gssa node - ignored
+  (+)*R9 = select R5, p2, p1  ;; scalar_reg gssa node
+  (-)M4 = store i8 R0, i8* R9, M3  ;; ignored
+  (+)*R10 = R9 + 1
+  (-)M5 = store i8 0, i8* R10, M4  ;; ignored
+  (+)*R11 = R0 > 0 && R0 < 10
+  (+)*R13 = false
+  (+)*A = select R11, R13, R4
+  (+)*assume(i1 A)
   (+)*assert(0)
   ret i32 42
 }
