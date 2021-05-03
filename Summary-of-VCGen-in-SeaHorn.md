@@ -162,7 +162,7 @@ define dso_local i32 @main() #0 {
   br %31, label %33, label %32
 
 32:
-  VERIFIER_error()
+  assert(false)
   br label %33
 
 33:
@@ -176,7 +176,7 @@ define dso_local i32 @main() #0 {
   br %40, label %42, label %41
 
 41:                                               ; preds = %33
-  VERIFIER_error()
+  assert(false)
   br label %42
 
 42:                                               ; preds = %41, %33
@@ -213,16 +213,16 @@ entry:
   br i1 %3, label %4, label %5
 
 4:         
-  %malloc2.i, M1 = alloca 2 * sizeof(char), M0
+  p2, M1 = alloca 2 * sizeof(char), M0
   br label %6
 
 5:         
-  %malloc1.i, M2 = alloca sizeof(char), M0
+  p1, M2 = alloca sizeof(char), M0
   br label %6
 
 6:         
   M3 = phi [ M1, %4 ], [ M2, %5 ]
-  %7 = phi [ %malloc2.i, %4 ], [ %malloc1.i, %5 ]
+  %7 = phi [ p2, %4 ], [ p1, %5 ]
   M4 = store %0, %7, M3
   %8 = %7 + 1
   M5 = store 0, %8, M4
@@ -259,16 +259,16 @@ entry:
   br %5, label %6, label %7
 
 6:
-  %malloc2.i, M1 = alloca 2 * sizeof(char), M0  ;; syntax is reg, out_mem = alloca size, in_mem
+  p2, M1 = alloca 2 * sizeof(char), M0  ;; syntax is reg, out_mem = alloca size, in_mem
   br label %8
 
 7:
-  %malloc1.i, M2 = alloca sizeof(char), M0
+  p1, M2 = alloca sizeof(char), M0
   br label %8
 
 8:
   M3 = phi [ M1, %6 ], [ M2, %7 ]  ;; mem_reg phi node
-  %9 = phi [ %malloc2.i, %6 ], [ %malloc1.i, %7 ] ;; scalar_reg phi node
+  %9 = phi [ p2, %6 ], [ p1, %7 ] ;; scalar_reg phi node
   M4 = store %0, %9, M3
   %10 = %9 + 1
   M5 = store 0, %10, M4
@@ -308,16 +308,16 @@ entry:
   br %5, label %6, label %7  ;; br ignored
 
 6:
-  %malloc2.i, M1 = alloca 2 * sizeof(char), M0  ;; syntax is reg, out_mem = alloca size, in_mem
+  p2, M1 = alloca 2 * sizeof(char), M0  ;; syntax is reg, out_mem = alloca size, in_mem
   br label %8
 
 7:
-  %malloc1.i, M2 = alloca sizeof(char), M0
+  p1, M2 = alloca sizeof(char), M0
   br label %8  ;; br ignored
 
 8:
   M3 = select %5, M1, M2  ;; mem_reg gssa node
-  %9 = select %5, %malloc2.i, %malloc1.i  ;; scalar_reg gssa node
+  %9 = select %5, p2, p1  ;; scalar_reg gssa node
   M4 = store %0, %9, M3
   %10 = %9 + 1
   M5 = store i8 0, %10, M4
@@ -352,10 +352,10 @@ entry:
   %0 = nd_char()
   %4 = %0 > 0 && %0 < 10
   %5 = nd_bool()
-  %malloc2.i, M1 = alloca [2 x i8], M0  ;; syntax is reg, out_mem = alloca size, in_mem
-  %malloc1.i, M2 = alloca [1 x i8], M0
+  p2, M1 = alloca [2 x i8], M0  ;; syntax is reg, out_mem = alloca size, in_mem
+  p1, M2 = alloca [1 x i8], M0
   M3 = select %5, M1, M2  ;; mem_reg gssa node
-  %9 = select %5, %malloc2.i, %malloc1.i  ;; scalar_reg gssa node
+  %9 = select %5, p2, p1  ;; scalar_reg gssa node
   M4 = store i8 %0, i8* %9, M3
   %10 = %9 + 1
   M5 = store i8 0, i8* %10, M4
@@ -382,10 +382,10 @@ entry:
   (+)%0 = nd_char()
   (+)%4 = %0 > 0 && %0 < 10
   (+)%5 = nd_bool()
-  (+)%malloc2.i, M1 = alloca [2 x i8], M0  ;; syntax is reg, out_mem = alloca size, in_mem
-  (+)%malloc1.i, M2 = alloca [1 x i8], M0
+  (+)p2, M1 = alloca [2 x i8], M0  ;; syntax is reg, out_mem = alloca size, in_mem
+  (+)p1, M2 = alloca [1 x i8], M0
   (-)M3 = select %5, M1, M2  ;; mem_reg gssa node - ignored
-  (+)*%9 = select %5, %malloc2.i, %malloc1.i  ;; scalar_reg gssa node
+  (+)*%9 = select %5, p2, p1  ;; scalar_reg gssa node
   (-)M4 = store i8 %0, i8* %9, M3  ;; ignored
   (+)*%10 = %9 + 1
   (-)M5 = store i8 0, i8* %10, M4  ;; ignored
