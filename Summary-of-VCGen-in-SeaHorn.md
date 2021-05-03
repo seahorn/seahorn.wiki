@@ -2,15 +2,12 @@
 
 ## Program syntax
 
-TODO: PHI+ should be PHI*?
-
 ```
 P    ::= F
 F    ::= fun main() BB+
-BB   ::= L : PHI+ SELECT+ S+ BR?
+BB   ::= L : PHI* S+ BR? HALT
 BR   ::= br E, L,  L | br L
 PHI  ::= R = phi [R, L]+ | M = phi [M, L]+
-SELECT ::= R = select R, R, R | M = select R, M, M
 S    ::= RDEF | MDEF | VS
 RDEF ::=   R = E
          | R, M = alloca R, M
@@ -23,6 +20,7 @@ E    ::= expressions
 L    ::= label
 R    ::= scalar register
 M    ::= memory register
+HALT :: = halt
 ```
 
 The program syntax is a simplified version of LLVM. Many features, including
@@ -43,7 +41,7 @@ program can be put in this form by using a single memory register for all memory
 operations.
 
 The so called PHI-node instructions, represent phi-assignments. They are defined
-for both scalar and memory registers. An equivalent form for expressing phi-assignments is gamma-assignments which are represented by SELECT-node instructions.
+for both scalar and memory registers.
 
 A definition statement `R = E` assigns to the register `R` the result of
 expression `E`. We assume that `E` includes the usual set of expressions
@@ -113,12 +111,12 @@ This is the starting program converted from the above `C` code.
 
 
 ```
-define dso_local i32 @main() #0 {
+define @main() #0 {
   M0 = mem.init()
-  R1, M1 = alloca sizeof(int), M0
-  R2, M2 = alloca sizeof(char), M1
-  R3, M3 = alloca sizeof(char *), M2
-  M4 = store i32 0, R1, M3
+  R1, M1 = alloca 4, M0
+  R2, M2 = alloca 1, M1
+  R3, M3 = alloca 8, M2  ;; sizeof ptr assuming 64-bit address space
+  M4 = store 0, R1, M3
   R4 = nd_char()
   M5 = store R4, R2, M4
   R5 = load R2, M5
@@ -131,14 +129,14 @@ define dso_local i32 @main() #0 {
   assume(R10)
   R11 = R3
   R12 = nd_bool()
-  br i1 R12, label 13, label 15
+  br R12, label 13, label 15
 
 13:
-  R14, M6 = alloca 2 * sizeof(char), M5
+  R14, M6 = alloca 2, M5
   br label 17
 
 15:
-  R16, M7 = alloca sizeof(char), M5
+  R16, M7 = alloca 1, M5
   br label 17
 
 17:
@@ -178,17 +176,12 @@ define dso_local i32 @main() #0 {
   R40 = R39 == 0
   br R40, label 42, label 41
 
-41:                                               ; preds = R33
+41:
   assert(false)
   br label 42
 
-42:                                               ; preds = R41, R33
-  R43 = phi i1 [ true, R33 ], [ false, R41 ]
-  R44 = R43
-  M12 = store 0, R1, M11
-  R45 = R3
-  R46 = load R1, M12
-  ret i32 R46
+42:
+  halt
 }
 
 ```
@@ -215,14 +208,14 @@ entry:
   R2 = R0 < 10
   assume(R2)
   R3 = nd_bool()
-  br i1 R3, label 4, label 5
+  br R3, label 4, label 5
 
 4:         
-  p2, M1 = alloca 2 * sizeof(char), M0
+  p2, M1 = alloca 2, M0
   br label 6
 
 5:         
-  p1, M2 = alloca sizeof(char), M0
+  p1, M2 = alloca 1, M0
   br label 6
 
 6:         
@@ -240,7 +233,7 @@ entry:
 
 verifier.error:
   assert(false)
-  ret 42
+  halt
 }
 ```
 
@@ -266,11 +259,11 @@ entry:
   br R5, label 6, label 7
 
 6:
-  p2, M1 = alloca 2 * sizeof(char), M0  ;; syntax is reg, out_mem = alloca size, in_mem
+  p2, M1 = alloca 2, M0  ;; syntax is reg, out_mem = alloca size, in_mem
   br label 8
 
 7:
-  p1, M2 = alloca sizeof(char), M0
+  p1, M2 = alloca 1, M0
   br label 8
 
 8:
@@ -280,7 +273,7 @@ entry:
   R10 = R9 + 1
   M5 = store 0, R10, M4
   R11 = R0 > 0 && R0 < 10
-  br i1 R11, label 12, label verifier.error
+  br R11, label 12, label verifier.error
 
 12:
   R13 = false
@@ -290,7 +283,7 @@ verifier.error:
   A = phi [ R13, R12 ], [ R4, R8 ]
   assume(A)
   assert(0)
-  ret i32 42
+  halt
 }
 ```
 
@@ -317,11 +310,11 @@ entry:
   br R5, label 6, label 7  ;; br ignored
 
 6:
-  p2, M1 = alloca 2 * sizeof(char), M0  ;; syntax is reg, out_mem = alloca size, in_mem
+  p2, M1 = alloca 2, M0  ;; syntax is reg, out_mem = alloca size, in_mem
   br label 8
 
 7:
-  p1, M2 = alloca sizeof(char), M0
+  p1, M2 = alloca 1, M0
   br label 8  ;; br ignored
 
 8:
@@ -329,7 +322,7 @@ entry:
   R9 = select R5, p2, p1  ;; scalar_reg gssa node
   M4 = store R0, R9, M3
   R10 = R9 + 1
-  M5 = store i8 0, R10, M4
+  M5 = store 0, R10, M4
   R11 = R0 > 0 && R0 < 10
   br R11, label 12, label verifier.error  ;; br ignored
 
@@ -342,7 +335,7 @@ verifier.error:
   
   assume(A)
   assert(0)
-  ret 42
+  halt
 }
 ```
 
@@ -373,9 +366,9 @@ entry:
   R11 = R0 > 0 && R0 < 10
   R13 = false
   A = select R11, R13, R4
-  assume(i1 A)
+  assume(A)
   assert(0)
-  ret i32 42
+  halt
 }
 ```
 
@@ -384,7 +377,7 @@ A program in PD form is reduced if every definition in it appears on a def-use
 chain of either the assumption or the assertion. The transformation to put a
 program into reduced form is called Cone of Influence (COI) reduction.
 
-This transform reduces the number of instructions to be processed in DF program. A `(+)` in front of the statement denotes that the statement is considered in the COI, a `(-)` denotes it is not considered.
+This transform reduces the number of instructions to be processed in the DF program above. A `(+)` in front of the statement denotes that the statement is considered in the COI, a `(-)` denotes it is not considered.
 ```
 ;; Reduced PD
 define main() {
@@ -393,19 +386,19 @@ entry:
   (+)R0 = nd_char()
   (+)R4 = R0 > 0 && R0 < 10
   (+)R5 = nd_bool()
-  (+)p2, M1 = alloca [2 x i8], M0  ;; syntax is reg, out_mem = alloca size, in_mem
-  (+)p1, M2 = alloca [1 x i8], M0
-  (-)M3 = select R5, M1, M2  ;; mem_reg gssa node - ignored
-  (+)*R9 = select R5, p2, p1  ;; scalar_reg gssa node
-  (-)M4 = store i8 R0, i8* R9, M3  ;; ignored
-  (+)*R10 = R9 + 1
-  (-)M5 = store i8 0, i8* R10, M4  ;; ignored
-  (+)*R11 = R0 > 0 && R0 < 10
-  (+)*R13 = false
-  (+)*A = select R11, R13, R4
-  (+)*assume(i1 A)
-  (+)*assert(0)
-  ret i32 42
+  (+)p2, M1 = alloca 2, M0
+  (+)p1, M2 = alloca 1, M0
+  (-)M3 = select R5, M1, M2
+  (+)R9 = select R5, p2, p1
+  (-)M4 = store R0, R9, M3
+  (+)R10 = R9 + 1
+  (-)M5 = store 0, R10, M4
+  (+)R11 = R0 > 0 && R0 < 10
+  (+)R13 = false
+  (+)A = select R11, R13, R4
+  (+)assume(A)
+  (+)assert(0)
+  halt
 }
 ```
 
