@@ -2,12 +2,15 @@
 
 ## Program syntax
 
+TODO: PHI+ should be PHI*?
+
 ```
 P    ::= F
 F    ::= fun main() BB+
-BB   ::= L : PHI+ S+ BR?
+BB   ::= L : PHI+ SELECT+ S+ BR?
 BR   ::= br E, L,  L | br L
 PHI  ::= R = phi [R, L]+ | M = phi [M, L]+
+SELECT ::= R = select R, R, R | M = select R, M, M
 S    ::= RDEF | MDEF | VS
 RDEF ::=   R = E
          | R, M = alloca R, M
@@ -40,7 +43,7 @@ program can be put in this form by using a single memory register for all memory
 operations.
 
 The so called PHI-node instructions, represent phi-assignments. They are defined
-for both scalar and memory registers.
+for both scalar and memory registers. An equivalent form for expressing phi-assignments is gamma-assignments which are represented by SELECT-node instructions.
 
 A definition statement `R = E` assigns to the register `R` the result of
 expression `E`. We assume that `E` includes the usual set of expressions
@@ -350,7 +353,7 @@ be computed by first putting the program into SASA form, then GSSA form, and
 removing all branch instructions and merging all other instructions into a
 single basic block.
 
-This transformation does away with BB's altogether. It takes a program in GSSA form and coalesces all BBs such that there remains a single BB only. Since `phi` nodes have already been replaced by `gamma` nodes, there are no control flow decisions needed in the below program.
+This transformation does away with BB's altogether. It takes a program in GSSA form and coalesces all BBs such that there remains a single BB only. Since `phi` statements have already been replaced by `select` statements, there are no control flow decisions needed in the below program.
 
 ```
 ;; PD
