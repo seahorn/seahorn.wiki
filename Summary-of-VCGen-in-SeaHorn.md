@@ -12,9 +12,9 @@ S    ::= RDEF | MDEF | VS
 RDEF ::=   R = E
          | R, M = alloca R, M
          | R, M = malloc R, M
-         | R = load R in M, M
-         | M = free R in M, M
-MDEF ::= M = store R, R in M, M
+         | R = load R, M
+         | M = free R, M
+MDEF ::= M = store R, R, M
 VS   ::= assert R | assume R
 E    ::= expressions
 L    ::= label
@@ -45,8 +45,7 @@ for both scalar and memory registers.
 A definition statement `R = E` assigns to the register `R` the result of
 expression `E`. We assume that `E` includes the usual set of expressions
 including arithmetic, bitwise operations, and cast operations, and pointer
-arithmetic. We write `R in E` to indicate that a register `R` appears in
-an expression `E`.
+arithmetic.
 
 There are two allocation statements `alloca` and `malloc` that allocate memory
 on the stack and the heap, respectively. They are annotated with a memory
@@ -152,7 +151,7 @@ define dso_local i32 @main() #0 {
   %23 = load %3, M11
   %24 = load %23, M11
   %25 = %24
-  %26 = %25 > -1
+  %26 = %25 > 0
   br %26, label %27, label %32
 
 27:
@@ -227,7 +226,7 @@ entry:
   M4 = store %0, %7, M3
   %8 = %7 + 1
   M5 = store 0, %8, M4
-  %9 = %0 < 10
+  %9 = %0 > 0 && %0 < 10
   br %9, label %10, label %verifier.error
 
 10:
@@ -273,7 +272,7 @@ entry:
   M4 = store %0, %9, M3
   %10 = %9 + 1
   M5 = store 0, %10, M4
-  %11 = %0 < 10
+  %11 = %0 > 0 && %0 < 10
   br i1 %11, label %12, label %verifier.error
 
 12:
@@ -322,7 +321,7 @@ entry:
   M4 = store %0, %9, M3
   %10 = %9 + 1
   M5 = store i8 0, %10, M4
-  %11 = %0 < 10
+  %11 = %0 > 0 && %0 < 10
   br %11, label %12, label %verifier.error  ;; br ignored
 
 12:
@@ -360,7 +359,7 @@ entry:
   M4 = store i8 %0, i8* %9, M3
   %10 = %9 + 1
   M5 = store i8 0, i8* %10, M4
-  %11 = %0 < 10
+  %11 = %0 > 0 && %0 < 10
   %13 = false
   %assume.flag.0 = select %11, %13, %4
   assume(i1 %assume.flag.0)
@@ -390,7 +389,7 @@ entry:
   (-)M4 = store i8 %0, i8* %9, M3  ;; ignored
   (+)*%10 = %9 + 1
   (-)M5 = store i8 0, i8* %10, M4  ;; ignored
-  (+)*%11 = %0 < 10
+  (+)*%11 = %0 > 0 && %0 < 10
   (+)*%13 = false
   (+)*%assume.flag.0 = select %11, %13, %4
   (+)*assume(i1 %assume.flag.0)
