@@ -15,6 +15,8 @@ This check will fail(`sat`) because of assignment `a = a + 1`.
 Note that tracking can be enabled|disabled by using the function `sea_tracking_on|off`.
 
 ```
+#include "seahorn/seahorn.h"
+
 extern void sea_reset_modified(char *);
 extern bool sea_is_modified(char *);
 extern void sea_tracking_on();
