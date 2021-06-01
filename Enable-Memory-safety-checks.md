@@ -1,5 +1,3 @@
-# HOWTO enable memory safety checks
-
 TBD: Add about `is_alloc` fn
 
 ## Prerequisites
@@ -123,10 +121,10 @@ These are the lines where the modification takes place (causing `@sea.is_modifie
 
 ```
 %_4 (5:bv(32)) [test/opsem2/trackingmem/read_only_sat.c:15]
-  a = _4 (5:bv(32))
-  %_5 = add nsw i32 %_4, 1, !dbg !44
-  %_5 (6:bv(32)) [test/opsem2/trackingmem/read_only_sat.c:15]
-  a = _5 (6:bv(32))
+a = _4 (5:bv(32))
+%_5 = add nsw i32 %_4, 1, !dbg !44
+%_5 (6:bv(32)) [test/opsem2/trackingmem/read_only_sat.c:15]
+a = _5 (6:bv(32))
 ```
 
 This is not evident from the trace but can help one run the program mentally to guess what must have happened.
